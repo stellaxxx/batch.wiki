@@ -29,6 +29,9 @@ See BatchAutoConfiguration and @EnableBatchProcessing for more details.
 * there is no fixed order for the items to be processed, and a chunk might contain items that are non-consecutive compared to the single-threaded case.
 * default throttle limit : 4
 
+### Partitioning
+![](http://docs.spring.io/spring-batch/trunk/reference/html/images/partitioning-overview.png)
+
 
 
 
