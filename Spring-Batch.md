@@ -10,8 +10,16 @@ See BatchAutoConfiguration and @EnableBatchProcessing for more details.
 
 ## Spring Batch 3.0.0 (new feature)
 * JSR-352 Support (http://docs.spring.io/spring-batch/trunk/reference/html/jsr-352.html )
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<job id="myJob3" xmlns="http://xmlns.jcp.org/xml/ns/javaee" version="1.0">
+    <step id="step1" >
+        <batchlet ref="testBatchlet" />
+    </step>
+</job>
+```
 * Upgrade to Support Spring 4 and Java 8
-* Promote Spring Batch Integration to Spring Batch
+* Promote Spring Batch Integration to Spring Batch (Launching jobs via messages, Async ItemProcessor, feedback message, remote partitioning&remote chunking)
 * JobScope Support
 * SQLite Support
 
@@ -61,4 +69,3 @@ See BatchAutoConfiguration and @EnableBatchProcessing for more details.
 * Using MessageChannelPartitionHandler
 * remote worker (remote partitionor)를 구성하고 step에 대한 응답을 받음. 
 * JMS, AMQP 로 abstraction 제공함. (따로 미들웨어 설치 없이 설정만으로 가능...)
-
