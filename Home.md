@@ -14,16 +14,17 @@ See BatchAutoConfiguration and @EnableBatchProcessing for more details.
 
 
 ## Scaling & Parallel
-* Multi-threaded Step (single process) 
-* Parallel Steps (single process) 
-* Remote Chunking of Step (multi process) 
-* Partitioning a Step (single or multi process) 
+* **Multi-threaded Step **
+* Parallel Steps 
+* Remote Chunking of Step 
+* **Partitioning a Step** 
 
 ### Multi Threaded step 
-`<step id="loading"> <tasklet
-    task-executor="taskExecutor"
-    throttle-limit="20">...</tasklet></step>
-`
+```xml
+<step id="loading"> 
+  <tasklet task-executor="taskExecutor" throttle-limit="20">...</tasklet>
+</step>
+```
 *  Step executes by reading, processing and writing each chunk of items (each commit interval) in a separate thread of execution.
 * there is no fixed order for the items to be processed, and a chunk might contain items that are non-consecutive compared to the single-threaded case.
 * default throttle limit : 4
