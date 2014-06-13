@@ -21,6 +21,8 @@ See BatchAutoConfiguration and @EnableBatchProcessing for more details.
 * Chunk : 한번에 실행된 item들의 묶음. 
 
 ## Scaling & Parallel
+[Reference Doc](http://docs.spring.io/spring-batch/reference/html/scalability.html)
+
 * **Multi-threaded Step**
 * Parallel Steps 
 * Remote Chunking of Step 
