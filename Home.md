@@ -31,9 +31,12 @@ See BatchAutoConfiguration and @EnableBatchProcessing for more details.
 
 ### Partitioning
 ![](http://docs.spring.io/spring-batch/trunk/reference/html/images/partitioning-overview.png)
-
-
-
+* The Job is executing on the left hand side as a sequence of Steps, and one of the Steps is labelled as a Master. The Slaves in this picture are all identical instances of a Step, which could in fact take the place of the Master resulting in the same outcome for the Job.
+* The Slaves are typically going to be remote services, but could also be local threads of execution
+* PartitionHandler  :  simple RMI remoting, EJB remoting, custom web service, JMS, Java Spaces, shared memory grids (like Terracotta or Coherence), grid execution fabrics (like GridGain)
+* gridSize : determines the number of separate step executions to create. default value is 10.
+* spring batch ensure that one execution of slave step per one job.
+* Many articles recommand this solution for solving issues of batch scaling.
 
 
 
