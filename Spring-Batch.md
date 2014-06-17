@@ -28,7 +28,3 @@ See BatchAutoConfiguration and @EnableBatchProcessing for more details.
 * Step : Job 내부에 세부적으로 나눠진 단계들. 모든 Job은 1개 이상의 step을 가짐. 
 * Chunk : 한번에 실행된 item들의 묶음. 
 ![batch stereotypes](http://docs.spring.io/spring-batch/trunk/reference/html/images/spring-batch-reference-model.png)
-
-## Running a Job
-* Running Jobs from the Command Line
-> CommandLineJobRunner. 
