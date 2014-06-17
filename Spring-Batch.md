@@ -31,4 +31,4 @@ See BatchAutoConfiguration and @EnableBatchProcessing for more details.
 
 ## Running a Job
 * Running Jobs from the Command Line
-- CommandLineJobRunner. 
+> CommandLineJobRunner. 
