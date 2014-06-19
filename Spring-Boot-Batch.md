@@ -43,3 +43,25 @@ try {
 	e.printStackTrace();
 }
 ```java
+
+### Job Parameter
+* Job Parameter 전달 관련
+* 위 코드에서 파라메터를 주려면 "JobParameterBuilder"를 통해 파라메터 생성 후 Job에 전달
+```java
+JobParametersBuilder paramBuilder = new JobParametersBuilder();
+paramBuilder.addString("date", date);
+
+launcher.run(ctx.getBean(jobName, Job.class), paramBuilder.toJobParameters());
+```
+* 이때 Reader/Processor/Writer에서 이 파라메터를 전달받으려면 StepScope로 명시해줘야 함.
+```java
+@BatchReader
+@StepScope
+@Slf4j
+public class SampleItemReader implements ItemReader<Person> {
+    ...
+    @Value("#{jobParameters['date']}")
+    public void setDate(final String date) {
+	log.warn("param date : {}", date);
+    }
+```
