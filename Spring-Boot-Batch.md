@@ -42,7 +42,7 @@ try {
 	// TODO Auto-generated catch block
 	e.printStackTrace();
 }
-```java
+```
 
 ### Job Parameter
 * Job Parameter 전달 관련
