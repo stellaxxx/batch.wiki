@@ -24,44 +24,20 @@ public class MelonApplication {
 ```
 
 ### JOB 실행 관련
-* Boot는 context를 로드할때 job repository에 등록도니 모든 job을 실행시키는게 default.
-* 실행시킬 job들을 따로 리스트업도 가능하지만 properties 파일에 명시해야 함.
-* 이를 우회하는 방법을 선택 --> **이게 맞는지 의문...**
-* **spring.batch.job.enabled=false** --> context로드 시 배치 실행을 막음 
-* 아래와 같은 코드로 JOB 실행이 가능하긴 함.
-```java
-ConfigurableApplicationContext ctx = SpringApplication.run(MelonApplication.class, args);
-JobLauncher launcher = ctx.getBean(JobLauncher.class);
-try {
-	launcher.run(ctx.getBean(jobName, Job.class), new JobParameters());
-} catch (BeansException
-	| JobExecutionAlreadyRunningException
-	| JobRestartException
-	| JobInstanceAlreadyCompleteException
-	| JobParametersInvalidException e) {
-	// TODO Auto-generated catch block
-	e.printStackTrace();
-}
-```
+* Job Initialize를 할 수 있도록 프로퍼티 설정 
+`
+spring.batch.job.enabled=true #default가 true임.
+`
+* job Name을 지정하지 않으면 등록된 모든 JOB이 실행되므로 주의!!
+* main 클래스 실행 시 커맨드라인 파라메터로 job name 지정
+`
+--spring.batch.job.names=myJob 
+`
+* 복수개의 JOB도 지정 가능함. (콤마로 구분)
 
-### Job Parameter
-* Job Parameter 전달 관련
-* 위 코드에서 파라메터를 주려면 "JobParameterBuilder"를 통해 파라메터 생성 후 Job에 전달
+### JOB 파라메터
+* 커맨드라인 파라메터로 줄 경우 @Value 어노테이션을 통해 사용 가능함
 ```java
-JobParametersBuilder paramBuilder = new JobParametersBuilder();
-paramBuilder.addString("date", date);
-
-launcher.run(ctx.getBean(jobName, Job.class), paramBuilder.toJobParameters());
-```
-* 이때 Reader/Processor/Writer에서 이 파라메터를 전달받으려면 StepScope로 명시해줘야 함.
-```java
-@BatchReader
-@StepScope
-@Slf4j
-public class SampleItemReader implements ItemReader<Person> {
-    ...
-    @Value("#{jobParameters['date']}")
-    public void setDate(final String date) {
-	log.warn("param date : {}", date);
-    }
+@Value("${date}")
+private String date;
 ```
