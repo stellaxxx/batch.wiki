@@ -23,16 +23,23 @@ public class MelonApplication {
 }
 ```
 
-* 위 main을 실행시킬때 파라메터로 실행시킬 JOB을 지정한다. 콤마(,)로 여러개의 JOB 지정 가능. 그냥 실행할 경우 JobRepository에 등록된 모든 job이 실행되니 주의..!! 
-```
---spring.batch.job.names=myjob
-```
-
-* 실행결과 로그 --> 샘플이라서 job이 없어서 수행하지 않는다.
-```
-[INFO  ] 2014-06-18 11:49:25 JobLauncherCommandLineRunner - Running default command line with: [--spring.batch.job.names=myjob]
-[DEBUG] 2014-06-18 11:49:25 JobLauncherCommandLineRunner - No job found in registry for job name: myjob
-```
-
-* Boot와 Batch로 같이 구성할 경우 이런식으로 실행시키는게 맞는지 아직 레퍼런스가 부족...
-
+### JOB 실행 관련
+* Boot는 context를 로드할때 job repository에 등록도니 모든 job을 실행시키는게 default.
+* 실행시킬 job들을 따로 리스트업도 가능하지만 properties 파일에 명시해야 함.
+* 이를 우회하는 방법을 선택 --> **이게 맞는지 의문...**
+* **spring.batch.job.enabled=false** --> context로드 시 배치 실행을 막음 
+* 아래와 같은 코드로 JOB 실행이 가능하긴 함.
+```java
+ConfigurableApplicationContext ctx = SpringApplication.run(MelonApplication.class, args);
+JobLauncher launcher = ctx.getBean(JobLauncher.class);
+try {
+	launcher.run(ctx.getBean(jobName, Job.class), new JobParameters());
+} catch (BeansException
+	| JobExecutionAlreadyRunningException
+	| JobRestartException
+	| JobInstanceAlreadyCompleteException
+	| JobParametersInvalidException e) {
+	// TODO Auto-generated catch block
+	e.printStackTrace();
+}
+```java
