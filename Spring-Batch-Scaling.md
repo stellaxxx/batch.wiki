@@ -1,4 +1,3 @@
-
 ## Scaling & Parallel
 [Reference Doc](http://docs.spring.io/spring-batch/reference/html/scalability.html)
 
@@ -36,7 +35,9 @@
 * Many articles recommand this solution for solving issues of batch scaling.
 
 ### Remote partitioning
-* Spring Integration을 통한 remote management.
+* Spring Integration을 통한 remote management. (batch integration)
 * Using MessageChannelPartitionHandler
 * remote worker (remote partitionor)를 구성하고 step에 대한 응답을 받음. 
 * JMS, AMQP 로 abstraction 제공함. (따로 미들웨어 설치 없이 설정만으로 가능...)
+![spring batch remote partition](http://docs.spring.io/spring-batch/trunk/reference/html/images/remote-partitioning.png)
+
